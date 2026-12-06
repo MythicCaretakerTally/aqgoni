@@ -1,0 +1,688 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pengaturan - Warga +62 Autoplay</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>Warga <span class="plus">+62</span> Autoplay</h1>
+      <p>Pengaturan lengkap bot. Perubahan baru berlaku setelah kamu menekan <b>Simpan</b>.</p>
+    </header>
+
+    <div class="notice" role="note">
+      <strong>Gunakan dengan bijak.</strong>
+      Alat ini hanya untuk akun milikmu sendiri di room <b>Privat</b> atau <b>Teman</b>. Jangan dipakai untuk bergabung
+      ke room publik atau mengganggu pemain lain.
+    </div>
+
+    <div class="layout">
+      <div class="tabs" role="tablist" aria-label="Bagian pengaturan" aria-orientation="vertical" id="tabs">
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-akun"
+          data-tab="akun"
+          aria-controls="tab-akun"
+          aria-selected="true"
+          tabindex="0"
+        >
+          Akun
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-mode"
+          data-tab="mode"
+          aria-controls="tab-mode"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Mode
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-room"
+          data-tab="room"
+          aria-controls="tab-room"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Aturan room
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-capaian"
+          data-tab="capaian"
+          aria-controls="tab-capaian"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Pencapaian
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-strategi"
+          data-tab="strategi"
+          aria-controls="tab-strategi"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Strategi
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-chat"
+          data-tab="chat"
+          aria-controls="tab-chat"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Chat &amp; stiker
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-timing"
+          data-tab="timing"
+          aria-controls="tab-timing"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Timing
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-monitor"
+          data-tab="monitor"
+          aria-controls="tab-monitor"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Monitor
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-log"
+          data-tab="log"
+          aria-controls="tab-log"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Log
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tabbtn-impor"
+          data-tab="impor"
+          aria-controls="tab-impor"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Impor / ekspor
+        </button>
+      </div>
+
+      <main>
+        <section id="tab-akun" class="tab" role="tabpanel" aria-labelledby="tabbtn-akun" tabindex="0">
+          <h2>Akun</h2>
+          <label class="field">
+            <span>Nick kamu (akun di browser ini)</span>
+            <input
+              data-path="myName"
+              data-kind="text"
+              type="text"
+              list="nick-list"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <label class="field">
+            <span>Peran browser ini</span>
+            <select data-path="role">
+              <option value="host">Host (pembuat room)</option>
+              <option value="guest">Guest (diundang)</option>
+            </select>
+          </label>
+          <div class="field">
+            <span>Daftar akun milikmu</span>
+            <small class="hint"
+              >Pengaman: bot dijeda bila ada pemain di luar daftar ini. Boleh berisi semua akunmu, hapus nick lama yang
+              sudah tidak dipakai.</small
+            >
+            <ul id="accounts" class="chips"></ul>
+            <div class="row">
+              <input
+                id="new-account"
+                type="text"
+                aria-label="Nick baru untuk daftar akun milikmu"
+                data-err-path="accounts"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="nick baru (boleh banyak: a, b, c)"
+              />
+              <button type="button" id="add-account" class="btn">Tambah</button>
+            </div>
+            <small id="accounts-count" class="hint"></small>
+          </div>
+          <fieldset class="field roster" data-err-path="roster">
+            <legend>Akun yang ikut main</legend>
+            <small class="hint"
+              >Host hanya mengundang dan menunggu akun yang dicentang. Nick sendiri, host, dan pemenang selalu ikut.
+              Maksimal sama dengan Maks. pemain di tab Room.</small
+            >
+            <div id="roster" class="roster-list"></div>
+            <small id="roster-count" class="hint"></small>
+            <p id="roster-warn" class="roster-warn" hidden></p>
+          </fieldset>
+          <label class="field">
+            <span>Nick host</span>
+            <small class="hint">Undangan hanya diterima dari nick ini.</small>
+            <input
+              data-path="hostName"
+              data-kind="text"
+              type="text"
+              list="nick-list"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <label class="field">
+            <span>Nick pemenang (mode Grinding XP)</span>
+            <input
+              data-path="winnerName"
+              data-kind="text"
+              type="text"
+              list="nick-list"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <datalist id="nick-list"></datalist>
+        </section>
+
+        <section id="tab-mode" class="tab" role="tabpanel" aria-labelledby="tabbtn-mode" tabindex="0" hidden>
+          <h2>Mode</h2>
+          <label class="choice">
+            <input type="radio" name="mode" data-path="mode" value="grind" />
+            <span
+              ><b>Grinding XP</b><br />Satu akun (pemenang) dibuat menang, akun lain jadi pengumpan dan mengirim kasnya
+              ke pemenang.</span
+            >
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" data-path="mode" value="arena" />
+            <span
+              ><b>Arena pintar</b><br />Setiap akun bermain untuk menang sendiri dengan strategi penuh. Tidak ada kerja
+              sama antar akun.</span
+            >
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" data-path="mode" value="normal" />
+            <span
+              ><b>Normal</b><br />Lawan biasa, setara Autopilot game (beli bila sisa kas ≥ Rp2 jt, bangun bila sisa ≥
+              Rp4 jt). Tanpa kirim uang, tanpa perlakuan khusus untuk akun sendiri.</span
+            >
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" data-path="mode" value="achieve" />
+            <span
+              ><b>Kejar Pencapaian</b><br />Satu akun target mengejar semua pencapaian; akun lain (juga mode ini)
+              membantu. Setelan room diatur otomatis per game (akses tetap dari tab Room). Pasang mode ini di semua
+              browser dengan akun target yang sama.</span
+            >
+          </label>
+          <label class="field">
+            <span>Akun target pencapaian (mode Kejar Pencapaian)</span>
+            <small class="hint">Ganti target berlaku mulai game berikutnya.</small>
+            <input
+              data-path="achieveTarget"
+              data-kind="text"
+              type="text"
+              list="nick-list"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <label class="field">
+            <span>Kejar kalahkan Negara: akun (mode Arena pintar, kosong = mati)</span>
+            <small class="hint"
+              >Per game diundi; bila kena, akun ini menghitung biaya ke Kas Negara 2× (berlaku mulai game
+              berikutnya).</small
+            >
+            <input
+              data-path="beatNegaraAccount"
+              data-kind="text"
+              type="text"
+              list="nick-list"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <label class="field">
+            <span>Peluang kejar kalahkan Negara per game (0–1)</span>
+            <input type="number" min="0" max="1" step="0.05" data-path="beatNegaraChance" data-kind="num" />
+          </label>
+          <label class="check"
+            ><input type="checkbox" data-path="autoStart" /> Mulai game otomatis (Mulai main / Mulai lagi), juga saat
+            guest dipindahi kursi host oleh game</label
+          >
+          <label class="check"
+            ><input type="checkbox" data-path="trustRoom" /> Percayai semua pemain di ruang tunggu (tanpa daftar nick).
+            Room Publik: kamu cek &amp; kick sendiri, lalu tekan Mulai main.</label
+          >
+        </section>
+
+        <section id="tab-room" class="tab" role="tabpanel" aria-labelledby="tabbtn-room" tabindex="0" hidden>
+          <h2>Aturan main</h2>
+          <p class="hint">
+            Sama dengan panel Aturan main di game; dipasang host saat membuat room. Room Publik: bot tidak memulai
+            selama ada pemain yang bukan akunmu.
+          </p>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Akses room</legend>
+              <label
+                ><input type="radio" name="room.access" value="publik" data-path="room.access" /><span
+                  >Publik</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.access" value="teman" data-path="room.access" /><span
+                  >Teman</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.access" value="privat" data-path="room.access" /><span
+                  >Privat</span
+                ></label
+              >
+            </fieldset>
+            <p class="hint seg-hint" id="hint-access"></p>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Tempo</legend>
+              <label
+                ><input type="radio" name="room.tempo" value="santai" data-path="room.tempo" /><span
+                  >Santai</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.tempo" value="normal" data-path="room.tempo" /><span
+                  >Normal</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.tempo" value="kilat" data-path="room.tempo" /><span>Kilat</span></label
+              >
+            </fieldset>
+            <p class="hint seg-hint" id="hint-tempo"></p>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Mode</legend>
+              <label
+                ><input type="radio" name="room.mode" value="survival" data-path="room.mode" /><span
+                  >Survival</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.mode" value="ronde" data-path="room.mode" /><span>Ronde</span></label
+              >
+            </fieldset>
+            <p class="hint seg-hint" id="hint-mode"></p>
+          </div>
+          <div class="seg-group" id="group-rounds">
+            <fieldset class="seg">
+              <legend>Batas ronde</legend>
+              <label
+                ><input type="radio" name="room.rounds" value="10" data-path="room.rounds" data-kind="num" /><span
+                  >10 ronde</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.rounds" value="15" data-path="room.rounds" data-kind="num" /><span
+                  >15 ronde</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.rounds" value="20" data-path="room.rounds" data-kind="num" /><span
+                  >20 ronde</span
+                ></label
+              >
+            </fieldset>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Tingkat kesulitan</legend>
+              <label
+                ><input type="radio" name="room.difficulty" value="santai" data-path="room.difficulty" /><span
+                  >Santai</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.difficulty" value="normal" data-path="room.difficulty" /><span
+                  >Normal</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.difficulty" value="inflasi" data-path="room.difficulty" /><span
+                  >Inflasi</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.difficulty" value="krismon" data-path="room.difficulty" /><span
+                  >Krismon</span
+                ></label
+              >
+            </fieldset>
+            <p class="hint seg-hint" id="hint-difficulty"></p>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Modal awal</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="room.startingCash"
+                  value="5"
+                  data-path="room.startingCash"
+                  data-kind="num"
+                /><span>Rp5 jt</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="room.startingCash"
+                  value="10"
+                  data-path="room.startingCash"
+                  data-kind="num"
+                /><span>Rp10 jt</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="room.startingCash"
+                  value="15"
+                  data-path="room.startingCash"
+                  data-kind="num"
+                /><span>Rp15 jt</span></label
+              >
+            </fieldset>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Maksimal pemain</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="room.maxPlayers"
+                  value="4"
+                  data-path="room.maxPlayers"
+                  data-kind="num"
+                /><span>4 orang</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="room.maxPlayers"
+                  value="6"
+                  data-path="room.maxPlayers"
+                  data-kind="num"
+                /><span>6 orang</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="room.maxPlayers"
+                  value="8"
+                  data-path="room.maxPlayers"
+                  data-kind="num"
+                /><span>8 orang</span></label
+              >
+            </fieldset>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Peta</legend>
+              <label><input type="radio" name="room.map" value="pulau" data-path="room.map" /><span>Pulau</span></label>
+              <label
+                ><input type="radio" name="room.map" value="kota-banjir" data-path="room.map" /><span
+                  >Kota Banjir</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.map" value="ibu-kota-baru" data-path="room.map" /><span
+                  >Ibu Kota Baru</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.map" value="desa-sawah" data-path="room.map" /><span
+                  >Desa Sawah</span
+                ></label
+              >
+              <label><input type="radio" name="room.map" value="acak" data-path="room.map" /><span>Acak</span></label>
+            </fieldset>
+            <p class="hint seg-hint" id="hint-map"></p>
+          </div>
+          <div class="seg-group">
+            <fieldset class="seg">
+              <legend>Malam penghargaan</legend>
+              <label
+                ><input type="radio" name="room.awards" value="true" data-path="room.awards" data-kind="bool" /><span
+                  >Ada</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="room.awards" value="false" data-path="room.awards" data-kind="bool" /><span
+                  >Lewati</span
+                ></label
+              >
+            </fieldset>
+            <p class="hint seg-hint" id="hint-awards"></p>
+          </div>
+          <label class="check"
+            ><input type="checkbox" data-path="room.autoByAchievement" /> Atur otomatis sesuai target pencapaian (boleh
+            menimpa pilihan di atas)</label
+          >
+        </section>
+
+        <section id="tab-capaian" class="tab" role="tabpanel" aria-labelledby="tabbtn-capaian" tabindex="0" hidden>
+          <h2>Pencapaian</h2>
+          <label class="check"><input type="checkbox" data-path="achievements.enabled" /> Kejar pencapaian</label>
+          <div id="ach-catalog" hidden>
+            <p class="hint">Pilih target. Kosongkan semua untuk pilihan otomatis.</p>
+            <div id="ach-list" class="ach-list"></div>
+          </div>
+          <label class="field" id="ach-free">
+            <span>Target pencapaian (satu id per baris; kosong = otomatis)</span>
+            <textarea data-path="achievements.targets" data-kind="lines" rows="6" spellcheck="false"></textarea>
+          </label>
+        </section>
+
+        <section id="tab-strategi" class="tab" role="tabpanel" aria-labelledby="tabbtn-strategi" tabindex="0" hidden>
+          <h2>Strategi</h2>
+          <label class="field"
+            ><span>Toleransi risiko: <output id="risk-out"></output></span>
+            <input type="range" min="0" max="1" step="0.05" data-path="strategy.riskTolerance" data-kind="num" />
+            <small class="hint">Kiri = hati-hati, kanan = berani.</small>
+          </label>
+          <label class="field"
+            ><span>Cadangan kas (jumlah ronde sewa)</span>
+            <input type="number" min="0" max="10" step="0.25" data-path="strategy.reserveRounds" data-kind="num" />
+          </label>
+          <label class="field"
+            ><span>Bunga pinjaman ke teman</span>
+            <select data-path="strategy.lendInterest" data-kind="auto-num">
+              <option value="auto">Otomatis</option>
+              <option value="0">0%</option>
+              <option value="10">10%</option>
+              <option value="25">25%</option>
+              <option value="50">50%</option>
+            </select>
+          </label>
+          <label class="field"
+            ><span>Pinjol</span>
+            <select data-path="strategy.usePinjol">
+              <option value="auto">Otomatis</option>
+              <option value="never">Tidak pernah</option>
+              <option value="always">Selalu</option>
+            </select>
+          </label>
+        </section>
+
+        <section id="tab-chat" class="tab" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="0" hidden>
+          <h2>Chat &amp; stiker</h2>
+          <p class="hint">Hanya aktif di room milikmu sendiri yang berisi akun sendiri.</p>
+          <label class="check"><input type="checkbox" data-path="chat.enabled" /> Aktifkan chat otomatis</label>
+          <label class="check"><input type="checkbox" data-path="chat.stickers" /> Kirim stiker</label>
+          <label class="check"><input type="checkbox" data-path="chat.quickPhrases" /> Pakai pesan cepat bawaan</label>
+          <label class="field"
+            ><span>Kalimat sendiri (satu per baris)</span>
+            <textarea data-path="chat.customPhrases" data-kind="lines" rows="6"></textarea>
+          </label>
+        </section>
+
+        <section id="tab-timing" class="tab" role="tabpanel" aria-labelledby="tabbtn-timing" tabindex="0" hidden>
+          <h2>Timing</h2>
+          <p class="hint">Jeda hanya untuk menunggu animasi game. Satuan milidetik.</p>
+          <div class="grid">
+            <label class="field"
+              ><span>Interval cek (tick)</span
+              ><input type="number" min="50" step="50" data-path="timing.tickMs" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Jeda aksi, minimum</span
+              ><input type="number" min="0" step="50" data-path="timing.actionDelayMs.0" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Jeda aksi, maksimum</span
+              ><input type="number" min="0" step="50" data-path="timing.actionDelayMs.1" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Jeda bangun per petak</span
+              ><input type="number" min="0" step="100" data-path="timing.buildDelayPerTileMs" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Watchdog (muat ulang jika macet)</span
+              ><input type="number" min="30000" step="5000" data-path="timing.watchdogMs" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Pemain minimum untuk mulai</span
+              ><input type="number" min="2" max="8" data-path="timing.minStartPlayers" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Ulangi undangan setiap</span
+              ><input type="number" min="5000" step="1000" data-path="timing.inviteRetryMs" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Jeda acak Main lagi, min (ms)</span
+              ><input type="number" min="0" step="1000" data-path="timing.rematchDelayMs.0" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Jeda acak Main lagi, maks (ms)</span
+              ><input type="number" min="0" step="1000" data-path="timing.rematchDelayMs.1" data-kind="num"
+            /></label>
+            <label class="field"
+              ><span>Peluang buat ulang room (0–1)</span
+              ><input type="number" min="0" max="1" step="0.05" data-path="room.recreateChance" data-kind="num"
+            /></label>
+          </div>
+          <label class="check"><input type="checkbox" data-path="debug" /> Mode debug (log lebih rinci)</label>
+        </section>
+
+        <section id="tab-monitor" class="tab" role="tabpanel" aria-labelledby="tabbtn-monitor" tabindex="0" hidden>
+          <h2>Monitor</h2>
+          <p id="mon-empty" class="hint">Belum ada game terbaca. Buka tab game dan mulai bot.</p>
+          <div id="mon-body" hidden>
+            <p id="mon-head" class="mon-head"></p>
+            <div class="mon-card">
+              <h3>Posisi saya</h3>
+              <dl id="mon-me" class="mon-me"></dl>
+              <p id="mon-stance" class="mon-stance"></p>
+            </div>
+            <h3>Strategi saat ini</h3>
+            <ul id="mon-strategy" class="mon-list"></ul>
+            <h3>Lawan</h3>
+            <div class="mon-scroll" role="region" aria-label="Tabel lawan (geser ke samping bila perlu)" tabindex="0">
+              <table class="mon-table" id="mon-opp">
+                <thead>
+                  <tr>
+                    <th scope="col">Nama</th>
+                    <th scope="col">Kas</th>
+                    <th scope="col">Kekayaan</th>
+                    <th scope="col">Kota</th>
+                    <th scope="col">Bangunan</th>
+                    <th scope="col">Gadai</th>
+                    <th scope="col">Provinsi lengkap</th>
+                    <th scope="col">Hampir lengkap</th>
+                    <th scope="col">Ancaman ke saya</th>
+                    <th scope="col">Gaya</th>
+                    <th scope="col">Tren</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <h3>Catatan</h3>
+            <ul id="mon-notes" class="mon-list"></ul>
+            <h3>Keputusan terakhir</h3>
+            <ul id="mon-decisions" class="mon-list"></ul>
+          </div>
+        </section>
+
+        <section id="tab-log" class="tab" role="tabpanel" aria-labelledby="tabbtn-log" tabindex="0" hidden>
+          <h2>Log</h2>
+          <div class="row">
+            <button type="button" class="btn" id="log-refresh">Muat ulang</button>
+            <button type="button" class="btn" id="log-export">Ekspor JSON</button>
+            <button type="button" class="btn danger" id="log-clear">Hapus log</button>
+          </div>
+          <pre id="log-view" class="logview" tabindex="0">Belum ada log.</pre>
+        </section>
+
+        <section id="tab-impor" class="tab" role="tabpanel" aria-labelledby="tabbtn-impor" tabindex="0" hidden>
+          <h2>Impor / ekspor</h2>
+          <label class="field"
+            ><span>Konfigurasi (JSON)</span>
+            <textarea id="json-area" rows="14" spellcheck="false"></textarea>
+          </label>
+          <div class="row">
+            <button type="button" class="btn" id="json-export">Ekspor dari form</button>
+            <button type="button" class="btn" id="json-download">Unduh file</button>
+            <button type="button" class="btn" id="json-import">Terapkan JSON ke form</button>
+            <label class="btn file"
+              >Pilih file<input type="file" id="json-file" accept="application/json,.json" hidden
+            /></label>
+          </div>
+          <hr />
+          <button type="button" class="btn danger" id="reset">Kembalikan ke bawaan</button>
+        </section>
+      </main>
+    </div>
+
+    <div class="savebar">
+      <div id="ext-change" class="ext-change" role="status" hidden>
+        <span>Pengaturan diubah dari popup — muat ulang?</span>
+        <button type="button" class="btn" id="ext-reload">Muat ulang</button>
+      </div>
+      <ul id="errors" class="errors" aria-label="Kesalahan pengaturan" hidden></ul>
+      <div class="row">
+        <button type="button" class="btn primary" id="save">Simpan</button>
+        <span id="save-state" class="hint" role="status"></span>
+      </div>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warga +62 Autoplay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Warga <span class="plus">+62</span></h1>
+      <span class="sub">Autoplay</span>
+    </header>
+
+    <button
+      id="toggle"
+      class="toggle off"
+      type="button"
+      aria-labelledby="toggle-label"
+      aria-describedby="toggle-hint err"
+    >
+      <span id="toggle-label" class="toggle-label">MULAI</span>
+      <span id="toggle-hint" class="toggle-hint">Bot sedang mati</span>
+    </button>
+    <div id="err-box" class="err" hidden>
+      <p id="err" role="alert"></p>
+      <button id="fix-config" class="adopt" type="button">Lengkapi di Pengaturan</button>
+    </div>
+
+    <div id="conn-box" class="warn" role="status" hidden>
+      <p id="conn-msg">Tab game tidak terhubung. Buka mainwarga62.id</p>
+      <button id="open-game" class="adopt" type="button">Buka mainwarga62.id</button>
+    </div>
+
+    <section id="status-panel" class="panel" aria-label="Status">
+      <dl class="status">
+        <div class="wide">
+          <dt>Status</dt>
+          <dd id="s-state">-</dd>
+        </div>
+        <div>
+          <dt>Aksi</dt>
+          <dd id="s-handler">-</dd>
+        </div>
+        <div>
+          <dt>Ronde</dt>
+          <dd id="s-round">-</dd>
+        </div>
+        <div>
+          <dt>Fase</dt>
+          <dd id="s-phase">-</dd>
+        </div>
+        <div>
+          <dt>Kas</dt>
+          <dd id="s-cash">-</dd>
+        </div>
+      </dl>
+      <p id="s-age" class="muted">Belum ada data dari halaman game.</p>
+    </section>
+
+    <section id="players-panel" class="panel" aria-label="Pemain di game ini" hidden>
+      <p class="players">Pemain di game ini: <span id="players-list"></span></p>
+      <div id="foreign-box" class="warn" role="alert" hidden>
+        <p id="foreign-msg"></p>
+        <button id="adopt" class="adopt" type="button">Semua pemain ini akun saya</button>
+      </div>
+      <p id="adopt-err" class="err" role="alert" hidden></p>
+      <div id="adopt-done" class="note" role="status" hidden>
+        <p id="adopt-done-msg"></p>
+        <button id="adopt-undo" class="link-btn" type="button">Batalkan</button>
+      </div>
+    </section>
+
+    <section id="monitor-panel" class="panel" aria-label="Monitor" hidden>
+      <p id="mon-line" class="mon-line"></p>
+      <ul id="mon-opps" class="mon-opps"></ul>
+      <a id="open-monitor" href="#">Monitor lengkap</a>
+    </section>
+
+    <section class="panel quick" aria-label="Pengaturan cepat">
+      <label class="field">
+        <span>Nick kamu</span>
+        <input id="myName" type="text" autocomplete="off" spellcheck="false" placeholder="nick di mainwarga62.id" />
+      </label>
+      <fieldset class="field seg">
+        <legend>Peran browser ini</legend>
+        <label><input type="radio" name="role" value="host" /><span>Host</span></label>
+        <label><input type="radio" name="role" value="guest" /><span>Guest</span></label>
+      </fieldset>
+      <fieldset class="field seg">
+        <legend>Mode</legend>
+        <label><input type="radio" name="mode" value="grind" /><span>Grinding XP</span></label>
+        <label><input type="radio" name="mode" value="arena" /><span>Arena pintar</span></label>
+        <label title="Lawan biasa, setara Autopilot game; tanpa kirim uang"
+          ><input type="radio" name="mode" value="normal" /><span>Normal</span></label
+        >
+        <label title="Satu akun target mengejar semua pencapaian, akun lain membantu"
+          ><input type="radio" name="mode" value="achieve" /><span>Pencapaian</span></label
+        >
+      </fieldset>
+      <label class="field" id="achieve-field" hidden>
+        <span>Akun target pencapaian</span>
+        <input id="achieveTarget" type="text" list="popup-nicks" autocomplete="off" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span>Kejar kalahkan Negara (akun Arena)</span>
+        <input
+          id="beatNegaraAccount"
+          type="text"
+          list="popup-nicks"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="kosong = mati"
+        />
+      </label>
+      <datalist id="popup-nicks"></datalist>
+    </section>
+
+    <section class="panel" aria-label="Log terakhir">
+      <h2>Log terakhir</h2>
+      <pre id="logs" class="logs" tabindex="0" aria-label="Log terakhir">Belum ada log.</pre>
+    </section>
+
+    <footer>
+      <a id="open-options" href="#">Pengaturan lengkap</a>
+      <span class="muted">Akun sendiri, room privat.</span>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

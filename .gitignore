@@ -1,0 +1,20 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+node_modules/
+dist/
+coverage/
+.runner-profiles/
+.runner-logs/
+runner.config.json
+*.log
+.DS_Store
+*.zip
+.env
+
+# Log bot yang diekspor pengguna
+.claude/warga62-log*.json
+
+# Cache hook desain lokal
+.impeccable/
+
+# Hasil simulasi
+sim/out/
